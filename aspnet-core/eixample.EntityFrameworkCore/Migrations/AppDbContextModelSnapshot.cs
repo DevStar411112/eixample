@@ -16,7 +16,7 @@ namespace eixample.EntityFrameworkCore.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.SerialColumn)
-                .HasAnnotation("ProductVersion", "2.2.0-rtm-35687")
+                .HasAnnotation("ProductVersion", "2.2.2-servicing-10034")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -257,7 +257,7 @@ namespace eixample.EntityFrameworkCore.Migrations
                     b.ToTable("memberships");
                 });
 
-            modelBuilder.Entity("eixample.Entities.Team", b =>
+            modelBuilder.Entity("eixample.Entities.Person", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -294,18 +294,18 @@ namespace eixample.EntityFrameworkCore.Migrations
                         .HasColumnName("tenant_id");
 
                     b.HasKey("Id")
-                        .HasName("pk_teams");
+                        .HasName("pk_persons");
 
                     b.HasIndex("CreatorId")
-                        .HasName("ix_teams_creator_id");
+                        .HasName("ix_persons_creator_id");
 
                     b.HasIndex("DeleterId")
-                        .HasName("ix_teams_deleter_id");
+                        .HasName("ix_persons_deleter_id");
 
                     b.HasIndex("ModifierId")
-                        .HasName("ix_teams_modifier_id");
+                        .HasName("ix_persons_modifier_id");
 
-                    b.ToTable("teams");
+                    b.ToTable("persons");
                 });
 
             modelBuilder.Entity("eixample.Entities.Tenant", b =>
@@ -400,22 +400,22 @@ namespace eixample.EntityFrameworkCore.Migrations
                         .HasConstraintName("fk_memberships_asp_net_users_user_id");
                 });
 
-            modelBuilder.Entity("eixample.Entities.Team", b =>
+            modelBuilder.Entity("eixample.Entities.Person", b =>
                 {
                     b.HasOne("eixample.Entities.ApplicationUser", "Creator")
                         .WithMany()
                         .HasForeignKey("CreatorId")
-                        .HasConstraintName("fk_teams_asp_net_users_creator_id");
+                        .HasConstraintName("fk_persons_asp_net_users_creator_id");
 
                     b.HasOne("eixample.Entities.ApplicationUser", "Deleter")
                         .WithMany()
                         .HasForeignKey("DeleterId")
-                        .HasConstraintName("fk_teams_asp_net_users_deleter_id");
+                        .HasConstraintName("fk_persons_asp_net_users_deleter_id");
 
                     b.HasOne("eixample.Entities.ApplicationUser", "Modifier")
                         .WithMany()
                         .HasForeignKey("ModifierId")
-                        .HasConstraintName("fk_teams_asp_net_users_modifier_id");
+                        .HasConstraintName("fk_persons_asp_net_users_modifier_id");
                 });
 #pragma warning restore 612, 618
         }
