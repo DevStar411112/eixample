@@ -2,7 +2,7 @@
 
 namespace eixample.Entities
 {
-    public class FullAudited<TPrimaryKey> : Entity<TPrimaryKey>, IFullAudited, ISoftDelete
+    public class FullAudited<TPrimaryKey> : Entity<TPrimaryKey>, IFullAudited
     {
         public DateTime CreationTime { get; set; }
 
@@ -12,18 +12,10 @@ namespace eixample.Entities
 
         public DateTime? ModificationTime { get; set; }
 
-        public string ModifierId { get; set; }
+        public string? ModifierId { get; set; }
 
         public virtual ApplicationUser Modifier { get; set; }
 
-        public DateTime? DeletionTime { get; set; }
-
-        public string DeleterId { get; set; }
-
-        public virtual ApplicationUser Deleter { get; set; }
-
-        public bool IsDeleted { get; set; }
-
-        public int TenantId { get; set; }
+        public int? TenantId { get; set; }
     }
 }
